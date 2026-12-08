@@ -4,6 +4,8 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
+  fontconfig,
+  freetype,
   libarchive,
   libdrm,
   libgbm,
@@ -48,6 +50,8 @@ stdenv.mkDerivation {
     autoPatchelfHook
   ];
   buildInputs = [
+    fontconfig
+    freetype
     libdrm
     libgbm
     libgcc

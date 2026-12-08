@@ -26,7 +26,7 @@ libc.workspace = true
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 # The title bar of windows the compositor does not decorate (GNOME).
-sctk-adwaita = { version = "0.11.1", default-features = false, features = ["ab_glyph"] }
+sctk-adwaita = { version = "0.11.1", default-features = false, features = ["crossfont"] }
 smithay-client-toolkit = { workspace = true, features = ["xkbcommon"] }
 thiserror.workspace = true
 wayland-client.workspace = true

@@ -20,7 +20,7 @@ git checkout v0.1.0-62
 Install the compiler and the libraries the programs link against. On Arch Linux:
 
 ```console
-sudo pacman -S --needed rustup gcc pkgconf libpipewire wayland libxkbcommon mesa libdrm
+sudo pacman -S --needed rustup gcc pkgconf libpipewire wayland libxkbcommon mesa libdrm fontconfig freetype2
 ```
 
 Build the changed program, put it over the installed one and restart Droidloom,

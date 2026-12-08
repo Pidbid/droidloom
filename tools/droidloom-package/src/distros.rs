@@ -24,11 +24,11 @@ const HELPER: &str = "/usr/lib/droidloom/droidloom-package-helper";
 const PACMAN_ONLY: [&str; 4] = [".BUILDINFO", ".MTREE", ".PKGINFO", "usr/share/libalpm"];
 
 const DEBIAN_DEPENDS: &str = "libc6 (>= 2.39), libgcc-s1, libgbm1, libdrm2, libwayland-client0, \
-libxkbcommon0, libpipewire-0.3-0t64, libvulkan1, pipewire, systemd, polkitd, pkexec, util-linux, \
+libxkbcommon0, libpipewire-0.3-0t64, libfontconfig1, libfreetype6, libvulkan1, pipewire, systemd, polkitd, pkexec, util-linux, \
 e2fsprogs, iproute2, nftables, iptables, adb, kmod, tar, zstd";
 const DEBIAN_RECOMMENDS: &str = "wireplumber, mesa-vulkan-drivers";
 const FEDORA_REQUIRES: &str = "glibc >= 2.39, libgcc, mesa-libgbm, libdrm, libwayland-client, \
-libxkbcommon, pipewire-libs, pipewire, vulkan-loader, systemd, polkit, util-linux, e2fsprogs, \
+libxkbcommon, pipewire-libs, fontconfig, freetype, pipewire, vulkan-loader, systemd, polkit, util-linux, e2fsprogs, \
 iproute, nftables, iptables-nft, android-tools, kmod, tar, zstd";
 const FEDORA_RECOMMENDS: &str = "wireplumber, mesa-vulkan-drivers";
 

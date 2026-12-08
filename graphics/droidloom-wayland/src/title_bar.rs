@@ -13,7 +13,8 @@ use droidloom_window_policy::LogicalSize;
 use sctk_adwaita::{AdwaitaFrame, FrameConfig};
 use smithay_client_toolkit::compositor::CompositorState;
 use smithay_client_toolkit::reexports::csd_frame::{
-    CursorIcon, DecorationsFrame, FrameAction, FrameClick, ResizeEdge,
+    CursorIcon, DecorationsFrame, FrameAction, FrameClick, ResizeEdge, WindowManagerCapabilities,
+    WindowState,
 };
 use smithay_client_toolkit::seat::pointer::{
     BTN_LEFT, BTN_RIGHT, PointerData, PointerEvent, PointerEventKind, ThemeSpec, ThemedPointer,
@@ -81,7 +82,12 @@ impl TitleBars {
         .inspect_err(|error| eprintln!("Droidloom: no title bar: {error}"))
         .ok()?;
         frame.set_title(title);
-        Some(TitleBar { frame, shown: None })
+        Some(TitleBar {
+            frame,
+            shown: None,
+            capabilities: WindowManagerCapabilities::all(),
+            compact: false,
+        })
     }
 }
 
@@ -89,12 +95,27 @@ pub struct TitleBar {
     frame: AdwaitaFrame<App>,
     /// The content size and scale the frame was laid out for.
     shown: Option<(LogicalSize, u32)>,
+    capabilities: WindowManagerCapabilities,
+    compact: bool,
 }
 
 impl TitleBar {
     /// What is left for Android of a size the compositor gave the window.
     pub fn content(&mut self, configure: &WindowConfigure) -> (Option<u32>, Option<u32>) {
-        self.frame.update_wm_capabilities(configure.capabilities);
+        let compact = configure
+            .state
+            .intersects(WindowState::MAXIMIZED | WindowState::TILED);
+        if self.capabilities != configure.capabilities {
+            // Adwaita rebuilds its buttons without their positions on every
+            // capability update. Only update on change, then lay them out again.
+            self.frame.update_wm_capabilities(configure.capabilities);
+            self.capabilities = configure.capabilities;
+            self.shown = None;
+        }
+        if compact != self.compact {
+            self.compact = compact;
+            self.shown = None;
+        }
         self.frame.update_state(configure.state);
         let (width, height) = configure.new_size;
         let height = height.map(|height| self.frame.subtract_borders(NonZeroU32::MIN, height).1);
